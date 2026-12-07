@@ -31,21 +31,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function() {
-              try {
-                var saved = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var theme = saved || (prefersDark ? 'dark' : 'light');
-                var root = document.getElementById('app-root');
-                if (root) root.setAttribute('data-theme', theme);
-              } catch (e) {}
-            })();
-          `,
-        }}
-      />
       <div className="min-h-dvh bg-canvas" data-theme="light" id="app-root">
         <header className="border-b border-line bg-surface">
           <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
@@ -134,6 +119,22 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
+
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function() {
+              try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                var root = document.getElementById('app-root');
+                if (root) root.setAttribute('data-theme', theme);
+              } catch (e) {}
+            })();
+          `,
+        }}
+      />
     </>
   );
 }

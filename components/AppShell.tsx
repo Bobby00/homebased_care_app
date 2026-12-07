@@ -173,6 +173,21 @@ export async function AppShell({
       <div className="fixed inset-x-0 bottom-0 z-20 md:hidden">
         <BottomNav items={nav} current={current} />
       </div>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function() {
+              try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                var root = document.getElementById('app-root');
+                if (root) root.setAttribute('data-theme', theme);
+              } catch (e) {}
+            })();
+          `,
+        }}
+      />
     </div>
   );
 }
