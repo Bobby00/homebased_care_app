@@ -4,6 +4,7 @@ import { setLang, signOut } from "@/app/actions/auth";
 import { getPathname } from "@/lib/ctx";
 import { getT, type TKey } from "@/lib/i18n";
 import { hasRole, primaryRole, type SessionUser } from "@/lib/session";
+import { ThemeToggle } from "./ThemeToggle";
 
 type NavItem = { href: string; label: string; icon: string };
 
@@ -92,13 +93,10 @@ export async function AppShell({
   const roleLabel = t(`role.${primaryRole(user)}` as TKey);
   const current = getPathname();
 
-  // Determine initial theme: default to light, script will override from localStorage
-  const initialTheme = "light";
-
   return (
     <div
       className="min-h-dvh bg-canvas"
-      data-theme={initialTheme}
+      data-theme="light"
       id="app-root"
     >
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
@@ -119,28 +117,7 @@ export async function AppShell({
                 {lang === "en" ? "SW" : "EN"}
               </button>
             </Form>
-            <button
-              id="theme-toggle"
-              type="button"
-              aria-label="Toggle dark mode"
-              className="rounded-lg border border-line px-2 py-1 text-xs font-semibold text-ink-soft"
-              onClick={() => {
-                const root = document.getElementById("app-root");
-                if (!root) return;
-                const isDark = root.getAttribute("data-theme") === "dark";
-                root.setAttribute("data-theme", isDark ? "light" : "dark");
-                localStorage.setItem("theme", isDark ? "light" : "dark");
-                const toggle = document.getElementById("theme-toggle");
-                if (toggle) {
-                  toggle.setAttribute(
-                    "aria-label",
-                    isDark ? "Switch to light mode" : "Switch to dark mode"
-                  );
-                }
-              }}
-            >
-              🌙
-            </button>
+            <ThemeToggle />
             <div className="flex items-center gap-2">
               <Avatar name={user.name} size={30} />
               <div className="hidden leading-tight sm:block">
