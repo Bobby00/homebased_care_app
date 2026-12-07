@@ -93,7 +93,7 @@ export async function AppShell({
   const current = getPathname();
 
   return (
-    <div className="min-h-dvh bg-canvas">
+    <div className="min-h-dvh bg-canvas" data-theme="light" id="app-root">
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
           <Link href="/" className="flex items-center gap-2">
@@ -112,6 +112,21 @@ export async function AppShell({
                 {lang === "en" ? "SW" : "EN"}
               </button>
             </Form>
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle dark mode"
+              className="rounded-lg border border-line px-2 py-1 text-xs font-semibold text-ink-soft"
+              onClick={() => {
+                const root = document.getElementById("app-root");
+                if (!root) return;
+                const isDark = root.getAttribute("data-theme") === "dark";
+                root.setAttribute("data-theme", isDark ? "light" : "dark");
+                localStorage.setItem("theme", isDark ? "light" : "dark");
+              }}
+            >
+              🌙
+            </button>
             <div className="flex items-center gap-2">
               <Avatar name={user.name} size={30} />
               <div className="hidden leading-tight sm:block">
