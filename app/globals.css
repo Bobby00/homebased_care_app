@@ -19,11 +19,31 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
+/* Dark mode overrides */
+[data-theme="dark"] {
+  --color-ink: #e8f0ec;
+  --color-ink-soft: #b8d0c4;
+  --color-muted: #8ba095;
+  --color-line: #2a3a33;
+  --color-canvas: #0f1a16;
+  --color-surface: #1a2621;
+  --color-brand: #2dd4bf;
+  --color-brand-deep: #14b8a6;
+  --color-brand-wash: #12352e;
+  --color-warn: #fbbf24;
+  --color-warn-wash: #451a03;
+  --color-danger: #f87171;
+  --color-danger-wash: #450a0a;
+  --color-ok: #4ade80;
+  --color-ok-wash: #052e16;
+}
+
 html,
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 * {
@@ -49,7 +69,7 @@ button {
     width: 100%;
     border-radius: 0.75rem;
     border: 1px solid var(--color-line);
-    background: #fff;
+    background: var(--color-surface);
     padding: 0.625rem 0.75rem;
     font-size: 0.9375rem;
     outline: none;
@@ -92,7 +112,7 @@ button {
     filter: brightness(1.08);
   }
   .btn-ghost {
-    background: #fff;
+    background: var(--color-surface);
     border-color: var(--color-line);
     color: var(--color-ink);
   }

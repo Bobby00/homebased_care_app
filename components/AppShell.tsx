@@ -92,8 +92,15 @@ export async function AppShell({
   const roleLabel = t(`role.${primaryRole(user)}` as TKey);
   const current = getPathname();
 
+  // Determine initial theme: default to light, script will override from localStorage
+  const initialTheme = "light";
+
   return (
-    <div className="min-h-dvh bg-canvas" data-theme="light" id="app-root">
+    <div
+      className="min-h-dvh bg-canvas"
+      data-theme={initialTheme}
+      id="app-root"
+    >
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
           <Link href="/" className="flex items-center gap-2">
@@ -123,6 +130,13 @@ export async function AppShell({
                 const isDark = root.getAttribute("data-theme") === "dark";
                 root.setAttribute("data-theme", isDark ? "light" : "dark");
                 localStorage.setItem("theme", isDark ? "light" : "dark");
+                const toggle = document.getElementById("theme-toggle");
+                if (toggle) {
+                  toggle.setAttribute(
+                    "aria-label",
+                    isDark ? "Switch to light mode" : "Switch to dark mode"
+                  );
+                }
               }}
             >
               🌙

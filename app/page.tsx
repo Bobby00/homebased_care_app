@@ -26,97 +26,114 @@ export default async function HomePage() {
   const counts = await db.first<{ caregivers: number; open: number }>(
     `SELECT
       (SELECT COUNT(*) FROM caregiver_profiles WHERE status = 'active') AS caregivers,
-      (SELECT COUNT(*) FROM shifts WHERE status = 'open') AS open`,
+      (SELECT COUNT(*) FROM shifts WHERE status = 'open') AS open`
   );
 
   return (
-    <div className="min-h-dvh bg-canvas">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-base font-bold text-white">
-            Z
-          </span>
-          <div>
-            <div className="text-sm font-semibold leading-none">Zamu Care</div>
-            <div className="text-xs text-muted">Mlezi Care Foundation</div>
-          </div>
-          <Link href="/signin" className="btn btn-primary ml-auto">
-            Sign in
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-4">
-        <section className="py-10 sm:py-16">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-wash px-3 py-1 text-xs font-semibold text-brand-deep">
-            Kenya · English / Kiswahili
-          </p>
-          <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Care you can book. Shifts caregivers can count on.
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-ink-soft">
-            Zamu connects families, agents and vetted caregivers. Every shift is prepaid before it
-            is confirmed, every visit is tracked, and every caregiver is paid automatically after
-            approval.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/signin" className="btn btn-primary">
-              Book care
-            </Link>
-            <Link href="/signin" className="btn btn-ghost">
-              Apply as a caregiver
-            </Link>
-          </div>
-          {counts ? (
-            <div className="mt-8 flex flex-wrap gap-6 text-sm text-ink-soft">
-              <div>
-                <span className="text-xl font-semibold text-ink">{counts.caregivers}</span> active caregivers
-              </div>
-              <div>
-                <span className="text-xl font-semibold text-ink">{counts.open}</span> shifts open now
-              </div>
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function() {
+              try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                var root = document.getElementById('app-root');
+                if (root) root.setAttribute('data-theme', theme);
+              } catch (e) {}
+            })();
+          `,
+        }}
+      />
+      <div className="min-h-dvh bg-canvas" data-theme="light" id="app-root">
+        <header className="border-b border-line bg-surface">
+          <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-base font-bold text-white">
+              Z
+            </span>
+            <div>
+              <div className="text-sm font-semibold leading-none">Zamu Care</div>
+              <div className="text-xs text-muted">Mlezi Care Foundation</div>
             </div>
-          ) : null}
-        </section>
+            <Link href="/signin" className="btn btn-primary ml-auto">
+              Sign in
+            </Link>
+          </div>
+        </header>
 
-        <section className="pb-10">
-          <h2 className="mb-4 text-lg font-semibold">How a shift works</h2>
-          <ol className="grid gap-3 sm:grid-cols-5">
-            {STEPS.map((step) => (
-              <li key={step.n} className="card p-4">
-                <div className="mb-2 grid h-7 w-7 place-items-center rounded-full bg-brand-wash text-xs font-bold text-brand-deep">
-                  {step.n}
-                </div>
-                <div className="text-sm font-semibold">{step.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="pb-14">
-          <h2 className="mb-4 text-lg font-semibold">Built around caregiver safety</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {SAFEGUARDS.map((item) => (
-              <div key={item.title} className="card flex gap-3 p-4">
-                <span aria-hidden className="text-xl">
-                  {item.icon}
-                </span>
+        <main className="mx-auto max-w-5xl px-4">
+          <section className="py-10 sm:py-16">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-wash px-3 py-1 text-xs font-semibold text-brand-deep">
+              Kenya · English / Kiswahili
+            </p>
+            <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Care you can book. Shifts caregivers can count on.
+            </h1>
+            <p className="mt-4 max-w-xl text-base text-ink-soft">
+              Zamu connects families, agents and vetted caregivers. Every shift is prepaid before it
+              is confirmed, every visit is tracked, and every caregiver is paid automatically after
+              approval.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/signin" className="btn btn-primary">
+                Book care
+              </Link>
+              <Link href="/signin" className="btn btn-ghost">
+                Apply as a caregiver
+              </Link>
+            </div>
+            {counts ? (
+              <div className="mt-8 flex flex-wrap gap-6 text-sm text-ink-soft">
                 <div>
-                  <div className="text-sm font-semibold">{item.title}</div>
-                  <p className="mt-1 text-sm text-muted">{item.body}</p>
+                  <span className="text-xl font-semibold text-ink">{counts.caregivers}</span> active caregivers
+                </div>
+                <div>
+                  <span className="text-xl font-semibold text-ink">{counts.open}</span> shifts open now
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-      </main>
+            ) : null}
+          </section>
 
-      <footer className="border-t border-line bg-surface py-6">
-        <div className="mx-auto max-w-5xl px-4 text-xs text-muted">
-          Zamu Care · pilot build · demo data. M-Pesa integration is simulated in this environment.
-        </div>
-      </footer>
-    </div>
+          <section className="pb-10">
+            <h2 className="mb-4 text-lg font-semibold">How a shift works</h2>
+            <ol className="grid gap-3 sm:grid-cols-5">
+              {STEPS.map((step) => (
+                <li key={step.n} className="card p-4">
+                  <div className="mb-2 grid h-7 w-7 place-items-center rounded-full bg-brand-wash text-xs font-bold text-brand-deep">
+                    {step.n}
+                  </div>
+                  <div className="text-sm font-semibold">{step.title}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="pb-14">
+            <h2 className="mb-4 text-lg font-semibold">Built around caregiver safety</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {SAFEGUARDS.map((item) => (
+                <div key={item.title} className="card flex gap-3 p-4">
+                  <span aria-hidden className="text-xl">
+                    {item.icon}
+                  </span>
+                  <div>
+                    <div className="text-sm font-semibold">{item.title}</div>
+                    <p className="mt-1 text-sm text-muted">{item.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </main>
+
+        <footer className="border-t border-line bg-surface py-6">
+          <div className="mx-auto max-w-5xl px-4 text-xs text-muted">
+            Zamu Care · pilot build · demo data. M-Pesa integration is simulated in this environment.
+          </div>
+        </footer>
+      </div>
+    </>
   );
 }
