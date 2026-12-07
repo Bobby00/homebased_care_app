@@ -1,0 +1,32 @@
+{
+  "name": "zamu",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run css && npm run build:ssr && node dist/server.js",
+    "start": "node dist/server.js",
+    "build:ssr": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+    "build": "npm run css && npm run build:ssr",
+    "css": "tailwindcss -i app/globals.css -o public/styles.css",
+    "seed": "node scripts/seed.mjs",
+    "db:push": "node scripts/db-push.mjs",
+    "test": "rm -rf dist-test && tsc -p tsconfig.test.json && tsc-alias -p tsconfig.test.json && node --test dist-test/tests/",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "better-sqlite3": "^11.10.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "tailwindcss": "^4.1.13",
+    "tsc-alias": "^1.9.12",
+    "typescript": "^5.9.2"
+  }
+}

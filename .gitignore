@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-test/
+db/*.db
+db/*.db-wal
+db/*.db-shm
+public/styles.css
+.env
+.env*.local
+.vercel
+.DS_Store
+*.tsbuildinfo
