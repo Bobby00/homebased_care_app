@@ -1,19 +1,14 @@
 import { dbScope } from "./scope";
-import { localDb } from "./local";
-import { remoteDb, remoteTransaction } from "./remote";
+import { localDb, clean } from "./local";
+import { remoteDb } from "./remote";
 import type { Db } from "./types";
 
 export type { Db };
 
 /**
  * One database, two drivers:
- *
- *   TURSO_DATABASE_URL set → hosted libSQL (Turso). This is what runs on Vercel,
- *     where the filesystem is read-only and functions are short-lived.
- *   otherwise              → local SQLite file at ZAMU_DB (db/zamu.db), used by
- *     `npm run dev`, the seed script and the tests.
- *
- * Domain code never knows which one is live.
+ *   TURSO_DATABASE_URL set → hosted libSQL (Turso), used on Vercel.
+ *   otherwise              → local SQLite file with libSQL client.
  */
 export function usingRemoteDb(): boolean {
   return Boolean(process.env.TURSO_DATABASE_URL);
@@ -25,35 +20,14 @@ export function getDb(): Db {
   return usingRemoteDb() ? remoteDb() : localDb();
 }
 
-let tail: Promise<unknown> = Promise.resolve();
-
 /**
- * Runs `fn` inside one write transaction. Calls are queued: the local driver has
- * a single connection, and two simultaneous money handlers must never both read
- * a payment as pending.
+ * Runs a callback inside a database context.
+ * Gets a Db instance (local or remote) and passes it to the callback.
+ *
+ * On Vercel, this uses the hosted Turso database.
+ * Locally, this uses the SQLite file at ZAMU_DB.
  */
-export async function transaction<T>(fn: (db: Db) => Promise<T>): Promise<T> {
-  if (usingRemoteDb()) return remoteTransaction(fn);
-
-  const work = async (): Promise<T> => {
-    const tx = localDb();
-    const raw = (globalThis as any).__zamuDb;
-    if (!raw) throw new Error("database not open");
-    raw.exec("BEGIN IMMEDIATE");
-    try {
-      const result = await dbScope.run(tx, () => fn(tx));
-      raw.exec("COMMIT");
-      return result;
-    } catch (error) {
-      raw.exec("ROLLBACK");
-      throw error;
-    }
-  };
-
-  const result = tail.then(work, work);
-  tail = result.then(
-    () => undefined,
-    () => undefined,
-  );
-  return result;
+export async function dbContext<T>(fn: (db: Db) => Promise<T>): Promise<T> {
+  const db = getDb();
+  return fn(db as Db);
 }

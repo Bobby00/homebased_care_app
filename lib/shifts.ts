@@ -1,4 +1,4 @@
-import { getDb, transaction, type Db } from "./db";
+import { getDb, dbContext, type Db } from "./db";
 import { ACCOUNTS, postEntry } from "./ledger";
 import { notify, notifyStaff, audit } from "./notify";
 import {
@@ -326,7 +326,7 @@ export async function applyToShift(input: {
     return { ok: false, error: blocks[0].message, conflicts };
   }
 
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run(
       `INSERT INTO applications (id, shift_id, caregiver_id, note, status, created_at, updated_at)
        VALUES (?,?,?,?, 'applied', ?, ?)`,
@@ -411,7 +411,7 @@ export async function selectApplicant(input: {
   if (blocks.length > 0) return { ok: false, error: blocks[0].message };
 
   const expiresAt = addMinutes(nowIso(), org.offer_window_min);
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     if (shift.status === "offered") {
       await tx.run(
         "UPDATE applications SET status = 'declined', updated_at = ? WHERE shift_id = ? AND status = 'offered'",
@@ -474,7 +474,7 @@ export async function acceptOffer(input: {
   const blocks = blocking(conflicts);
   if (blocks.length > 0) return { ok: false, error: blocks[0].message };
 
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run("UPDATE applications SET status = 'accepted', updated_at = ? WHERE id = ?", [
       nowIso(),
       app.id,
@@ -521,7 +521,7 @@ export async function declineOffer(input: {
   if (!app || app.caregiver_id !== input.caregiverId) return { ok: false, error: "Offer not found." };
   if (app.status !== "offered") return { ok: false, error: "This offer is no longer active." };
   const shift = await getShift(db, app.shift_id);
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run("UPDATE applications SET status = 'declined', updated_at = ? WHERE id = ?", [
       nowIso(),
       app.id,
@@ -623,7 +623,7 @@ export async function clockIn(input: {
   const flag = flags.length ? flags.join(",") : null;
 
   const visitId = newId("vis");
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run(
       `INSERT INTO visits (id, shift_id, caregiver_id, clock_in_at, clock_in_lat, clock_in_lng,
         clock_in_distance_m, clock_in_flag, created_at)
@@ -667,7 +667,7 @@ export async function clockOut(input: {
   if (visit.clock_out_at) return { ok: false, error: "Already clocked out." };
 
   const flags = vitalsFlags(input.vitals);
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run(
       "UPDATE visits SET clock_out_at = ?, checklist = ?, vitals = ?, notes = ? WHERE id = ?",
       [nowIso(), JSON.stringify(input.checklist), JSON.stringify(input.vitals), input.notes ?? null, visit.id],
@@ -730,7 +730,7 @@ export async function approveShift(input: {
 
   // Guarded inside the write unit: approving twice must not release funds twice.
   let alreadyApproved = false;
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     const current = await tx.first<{ status: string }>("SELECT status FROM shifts WHERE id = ?", [
       shift.id,
     ]);
@@ -809,7 +809,7 @@ export async function cancelShift(input: {
   }
 
   const paid = shift.status === "confirmed";
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     await tx.run(
       "UPDATE shifts SET status = 'cancelled', cancelled_at = ?, cancellation_reason = ? WHERE id = ?",
       [nowIso(), input.reason, shift.id],

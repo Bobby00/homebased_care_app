@@ -15,18 +15,16 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
-    "better-sqlite3": "^11.10.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.13",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^22.18.0",
-    "@types/react": "^19.1.13",
-    "@types/react-dom": "^19.1.9",
     "tailwindcss": "^4.1.13",
     "tsc-alias": "^1.9.12",
     "typescript": "^5.9.2"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.10.0"
   }
 }

@@ -1,4 +1,4 @@
-import { getDb, transaction, type Db } from "./db";
+import { getDb, dbContext, type Db } from "./db";
 import { ACCOUNTS, accountBalance, agentWalletAccount, postEntry } from "./ledger";
 import { fakeReceipt, initiateStk, parseStkCallback, providerName, simulatedCallback } from "./mpesa";
 import { audit, notify, notifyStaff } from "./notify";
@@ -89,7 +89,7 @@ export async function payFromWallet(input: { shiftId: string; agentId: string })
   const paymentId = newId("pay");
   // Checked inside the write unit so a double tap cannot debit the wallet twice.
   let failure: string | null = null;
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     const current = await tx.first<{ status: string }>("SELECT status FROM shifts WHERE id = ?", [
       shift.id,
     ]);
@@ -197,7 +197,7 @@ export async function handleStkCallback(body: unknown): Promise<CallbackOutcome>
   // The pending check is repeated inside the write unit: two deliveries of the
   // same callback can overlap between the read above and the ledger post.
   let outcome = "confirmed" as string;
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     const current = await tx.first<{ status: string }>("SELECT status FROM payments WHERE id = ?", [
       payment.id,
     ]);
@@ -324,7 +324,7 @@ export async function payOutShift(input: {
   const receipt = fakeReceipt();
 
   let alreadyPaid = false;
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     const current = await tx.first<{ status: string }>("SELECT status FROM shifts WHERE id = ?", [
       shift.id,
     ]);
@@ -408,7 +408,7 @@ export async function markRefundOwed(paymentId: string, actorId: string) {
   if (!payment) return { ok: false as const, error: "Payment not found." };
 
   let alreadyRefunded = false;
-  await transaction(async (tx) => {
+  await dbContext(async (tx) => {
     const current = await tx.first<{ status: string }>("SELECT status FROM payments WHERE id = ?", [
       payment.id,
     ]);
