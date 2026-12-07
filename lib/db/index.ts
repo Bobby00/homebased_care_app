@@ -27,7 +27,17 @@ export function getDb(): Db {
  * On Vercel, this uses the hosted Turso database.
  * Locally, this uses the SQLite file at ZAMU_DB.
  */
+let tail: Promise<void> = Promise.resolve();
+
 export async function dbContext<T>(fn: (db: Db) => Promise<T>): Promise<T> {
-  const db = getDb();
-  return fn(db as Db);
+  const work = async (): Promise<T> => {
+    const db = getDb();
+    return await fn(db as Db);
+  };
+  const result = tail.then(work, work);
+  tail = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  return result;
 }
