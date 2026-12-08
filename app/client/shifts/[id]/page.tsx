@@ -206,7 +206,7 @@ export default async function ClientShiftPage({
                     {skills.length ? (
                       <div className="mt-2 flex flex-wrap gap-1">
                         {skills.slice(0, 5).map((skill) => (
-                          <span key={skill} className="rounded-full bg-[#eef2f0] px-2 py-0.5 text-[11px]">
+                          <span key={skill} className="rounded-full border border-line bg-chip px-2 py-0.5 text-[11px]">
                             {skill}
                           </span>
                         ))}

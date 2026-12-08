@@ -142,7 +142,7 @@ export default async function VisitPage({
                       name="task"
                       value={String(index)}
                       defaultChecked={checklist[task]}
-                      className="h-4 w-4 accent-[#0f766e]"
+                      className="h-4 w-4 accent-brand"
                     />
                     <input type="hidden" name="tasklabel" value={task} />
                     {task}

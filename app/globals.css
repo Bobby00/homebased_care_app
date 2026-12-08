@@ -16,6 +16,10 @@
   --color-danger-wash: #fee4e2;
   --color-ok: #067647;
   --color-ok-wash: #dcfae6;
+  --color-chip: #eef2f0;
+  --color-info: #075985;
+  --color-info-wash: #e0f2fe;
+  --color-on-brand: #ffffff;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
@@ -36,6 +40,15 @@
   --color-danger-wash: #450a0a;
   --color-ok: #4ade80;
   --color-ok-wash: #052e16;
+  --color-chip: #243530;
+  --color-info: #7dd3fc;
+  --color-info-wash: #0c2a3a;
+  --color-on-brand: #04211c;
+  color-scheme: dark;
+}
+
+html {
+  color-scheme: light;
 }
 
 html,
@@ -50,12 +63,19 @@ body {
   box-sizing: border-box;
 }
 
-input,
-select,
-textarea,
-button {
-  font: inherit;
-  color: inherit;
+@layer base {
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
 }
 
 @layer components {
@@ -106,7 +126,7 @@ button {
   }
   .btn-primary {
     background: var(--color-brand);
-    color: #fff;
+    color: var(--color-on-brand);
   }
   .btn-primary:hover:not(:disabled) {
     filter: brightness(1.08);

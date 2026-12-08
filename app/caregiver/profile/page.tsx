@@ -135,7 +135,7 @@ export default async function CaregiverProfile({
                     name="skills"
                     value={skill}
                     defaultChecked={skills.includes(skill)}
-                    className="h-4 w-4 accent-[#0f766e]"
+                    className="h-4 w-4 accent-brand"
                   />
                   {skill}
                 </label>
@@ -153,7 +153,7 @@ export default async function CaregiverProfile({
                     name="languages"
                     value={language}
                     defaultChecked={languages.includes(language)}
-                    className="h-4 w-4 accent-[#0f766e]"
+                    className="h-4 w-4 accent-brand"
                   />
                   {language}
                 </label>
@@ -186,7 +186,7 @@ export default async function CaregiverProfile({
                     name="days"
                     value={index}
                     defaultChecked={days.includes(index)}
-                    className="h-3.5 w-3.5 accent-[#0f766e]"
+                    className="h-3.5 w-3.5 accent-brand"
                   />
                   {day}
                 </label>

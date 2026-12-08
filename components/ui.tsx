@@ -39,11 +39,11 @@ const STATUS_STYLES: Record<string, string> = {
   offered: "bg-warn-wash text-warn",
   awaiting_payment: "bg-warn-wash text-warn",
   confirmed: "bg-ok-wash text-ok",
-  in_progress: "bg-[#e0f2fe] text-[#075985]",
-  completed: "bg-[#eef2f0] text-ink-soft",
+  in_progress: "bg-info-wash text-info",
+  completed: "bg-chip text-ink-soft",
   approved: "bg-ok-wash text-ok",
-  paid: "bg-ok text-white",
-  cancelled: "bg-[#eef2f0] text-muted",
+  paid: "bg-ok text-on-brand",
+  cancelled: "bg-chip text-muted",
   pending: "bg-warn-wash text-warn",
   active: "bg-ok-wash text-ok",
   paused: "bg-warn-wash text-warn",
@@ -52,12 +52,12 @@ const STATUS_STYLES: Record<string, string> = {
   urgent: "bg-danger-wash text-danger",
   applied: "bg-brand-wash text-brand-deep",
   accepted: "bg-ok-wash text-ok",
-  declined: "bg-[#eef2f0] text-muted",
+  declined: "bg-chip text-muted",
   approved_doc: "bg-ok-wash text-ok",
 };
 
 export function StatusBadge({ status, label }: { status: string; label?: string }) {
-  const style = STATUS_STYLES[status] ?? "bg-[#eef2f0] text-ink-soft";
+  const style = STATUS_STYLES[status] ?? "bg-chip text-ink-soft";
   return (
     <span
       className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold capitalize ${style}`}

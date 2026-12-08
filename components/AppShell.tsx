@@ -43,7 +43,7 @@ function SideNav({ items, current }: { items: NavItem[]; current: string }) {
             key={item.href}
             href={item.href}
             className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-              active ? "bg-brand-wash text-brand-deep" : "text-ink-soft hover:bg-[#eef2f0]"
+              active ? "bg-brand-wash text-brand-deep" : "text-ink-soft hover:bg-chip"
             }`}
           >
             <span aria-hidden className="text-base">
@@ -102,7 +102,7 @@ export async function AppShell({
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
           <Link href="/" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-sm font-bold text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-sm font-bold text-on-brand">
               Z
             </span>
             <span className="hidden text-sm font-semibold tracking-tight sm:block">Zamu Care</span>
@@ -160,6 +160,7 @@ export async function AppShell({
                 var theme = saved || (prefersDark ? 'dark' : 'light');
                 var root = document.getElementById('app-root');
                 if (root) root.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme', theme);
               } catch (e) {}
             })();
           `,

@@ -54,7 +54,7 @@ export function ShiftCard({
       {skills.length > 0 ? (
         <div className="mt-2 flex flex-wrap gap-1">
           {skills.map((skill) => (
-            <span key={skill} className="rounded-full bg-[#eef2f0] px-2 py-0.5 text-[11px] text-ink-soft">
+            <span key={skill} className="rounded-full border border-line bg-chip px-2 py-0.5 text-[11px] text-ink-soft">
               {skill}
             </span>
           ))}

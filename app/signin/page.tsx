@@ -39,9 +39,10 @@ export default async function SignInPage({
   const hasCode = !!sp.code;
 
   return (
+    <div id="app-root" data-theme="light" className="min-h-dvh bg-canvas">
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
       <Link href="/" className="mb-6 flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-base font-bold text-white">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-base font-bold text-on-brand">
           Z
         </span>
         <span className="text-sm font-semibold">Zamu Care</span>
@@ -195,6 +196,23 @@ export default async function SignInPage({
           </div>
         </div>
       ) : null}
+    </div>
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
+          (function() {
+            try {
+              var saved = localStorage.getItem('theme');
+              var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+              var theme = saved || (prefersDark ? 'dark' : 'light');
+              var root = document.getElementById('app-root');
+              if (root) root.setAttribute('data-theme', theme);
+              document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+          })();
+        `,
+      }}
+    />
     </div>
   );
 }

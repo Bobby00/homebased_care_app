@@ -100,7 +100,7 @@ export default async function NewShiftPage({
               <div className="grid grid-cols-2 gap-1.5">
                 {SKILLS.map((skill) => (
                   <label key={skill} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" name="skills" value={skill} className="h-4 w-4 accent-[#0f766e]" />
+                    <input type="checkbox" name="skills" value={skill} className="h-4 w-4 accent-brand" />
                     {skill}
                   </label>
                 ))}
@@ -128,7 +128,7 @@ export default async function NewShiftPage({
           <SectionTitle sub="Required for night and live-in shifts.">Comfort and meals</SectionTitle>
           <div className="space-y-3">
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="meals" className="h-4 w-4 accent-[#0f766e]" defaultChecked />
+              <input type="checkbox" name="meals" className="h-4 w-4 accent-brand" defaultChecked />
               Meals provided during the shift
             </label>
             <Field label="Sleep arrangement" hint="Where the caregiver sleeps on night or live-in shifts">
@@ -151,7 +151,7 @@ export default async function NewShiftPage({
               <div className="flex flex-wrap gap-2">
                 {DAYS.map((day, index) => (
                   <label key={day} className="flex items-center gap-1.5 rounded-lg border border-line px-2 py-1 text-xs">
-                    <input type="checkbox" name="weekdays" value={index} className="h-3.5 w-3.5 accent-[#0f766e]" />
+                    <input type="checkbox" name="weekdays" value={index} className="h-3.5 w-3.5 accent-brand" />
                     {day}
                   </label>
                 ))}

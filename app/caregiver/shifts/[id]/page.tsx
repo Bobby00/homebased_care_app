@@ -96,7 +96,7 @@ export default async function ShiftDetail({
               <dt className="label">{t("shift.skills")}</dt>
               <dd className="flex flex-wrap gap-1">
                 {skills.map((s) => (
-                  <span key={s} className="rounded-full bg-[#eef2f0] px-2 py-0.5 text-xs">
+                  <span key={s} className="rounded-full border border-line bg-chip px-2 py-0.5 text-xs">
                     {s}
                   </span>
                 ))}
